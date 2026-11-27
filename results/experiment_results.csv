@@ -1,0 +1,39 @@
+experiment_type,model,prompt,response,input_tokens,output_tokens,response_time,estimated_cost,status,quality_score
+ambiguous,Gemini,"
+Is Python better than Java?
+
+Give your answer and explain your reasoning.
+",,,,,,failure,
+ambiguous,Groq,"
+Is Python better than Java?
+
+Give your answer and explain your reasoning.
+","**Short answer:**  
+No language is universally “better” than the other; Python and Java each have strengths that make them the preferred choice in different scenarios. Whether Python is “better” for you depends on the specific requirements of the project, the development environment, performance constraints, and the skill set of the team.
+
+---
+
+## 1. High‑level comparison
+
+| Aspect | Python | Java |
+|--------|--------|------|
+| **Syntax & readability** | Very concise, dynamically typed, often described as “executable pseudocode.” Ideal for rapid prototyping. | Verbose, statically typed, more boilerplate but explicit type information aids readability for large codebases. |
+| **Learning curve** | Lower barrier for beginners; interactive REPL encourages experimentation. | Steeper for newcomers due to type system, class structure, and build tools, but many concepts (OOP, interfaces) are explicit. |
+| **Performance** | Interpreted (CPython) → slower in raw CPU‑bound tasks; however, JIT‑enabled implementations (PyPy) and native extensions (Cython, Numba) can close gaps. | Compiled to bytecode and JIT‑compiled by the JVM; generally faster for long‑running, compute‑heavy workloads. |
+| **Ecosystem & libraries** | Rich in data‑science, machine‑learning, scripting, web‑dev (Django/Flask), automation. | Mature enterprise libraries, robust tooling for concurrency, networking, and large‑scale systems (Spring, Hibernate). |
+| **Concurrency model** | Global Interpreter Lock (GIL) limits true multi‑core threading; multiprocessing & async I/O are common workarounds. | True multithreading with the JVM; extensive concurrency utilities (java.util.concurrent). |
+| **Deployment & packaging** | Scripts, virtual environments, containers; less rigid versioning. | Standardized packaging (JAR/WAR), strong versioning, easy to ship a single runnable JAR with embedded dependencies. |
+| **Tooling & IDE support** | Good editors (VS Code, PyCharm),",86,500,1.7138671875,0.00031289999999999996,success,4
+
+
+
+factual,Gemini,What is the capital of France?,, , , , ,failure,
+factual,Groq,What is the capital of France?,Paris,78,45,0.6247,0.000039,success,3
+reasoning,Gemini,"Bat and ball cost $1.10; bat costs $1 more. Find the ball cost.","The ball costs $0.05.",32,67,331.0112,0.000275,success,5
+reasoning,Groq,"Bat and ball cost $1.10; bat costs $1 more. Find the ball cost.","The ball costs $0.05.",101,208,0.8969,0.000140,success,5
+summarization,Gemini,"Summarize the AI-industry passage in 3-4 sentences; preserve main ideas and add no information.","Concise summary covering healthcare, education, transportation, and AI concerns.",102,65,172.6639,0.000320,success,5
+summarization,Groq,"Summarize the AI-industry passage in 3-4 sentences; preserve main ideas and add no information.","Concise summary covering healthcare, education, transportation, and AI concerns.",165,114,0.6655,0.000093,success,5
+structured_output,Gemini,"Return only valid JSON about three programming languages with name creator year_created primary_use fields.",,, , , ,failure,
+structured_output,Groq,"Return only valid JSON about three programming languages with name creator year_created primary_use fields.","Valid JSON about Python JavaScript and Rust.",115,273,1.7403,0.000181,success,5
+long_context,Gemini,"Answer five questions from the TechNova passage: founding year leader employee count revenue and office count.",,, , , ,failure,
+long_context,Groq,"Answer five questions from the TechNova passage: founding year leader employee count revenue and office count.","Correct answers: 2015 Meera 150 employees $20 million and 3 offices.",275,106,1.3250,0.000105,success,5
